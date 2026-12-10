@@ -1,0 +1,32 @@
+{% extends 'articles/base.html' %}
+{% block title %}Все публикации{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">ЛЕНТА ПУБЛИКАЦИЙ</p>
+        <h1>Все статьи</h1>
+        <p class="muted">Создавайте публикации и возвращайтесь к ним в любое время.</p>
+    </div>
+    <a class="button primary" href="{% url 'article_create' %}">+ Новая статья</a>
+</section>
+<p class="counter">Всего публикаций: {{ articles|length }}</p>
+<div class="article-list">
+    {% for article in articles %}
+    <article class="card">
+        <div class="meta">{{ article.author }} <span>·</span> {{ article.created_at|date:'d.m.Y H:i' }} UTC</div>
+        <h2>{{ article.title }}</h2>
+        <div class="article-content">{{ article.content|linebreaksbr }}</div>
+        <div class="card-footer">
+            <small>Изменено: {{ article.updated_at|date:'d.m.Y H:i' }} UTC</small>
+            <a class="button secondary" href="{% url 'article_edit' article.id %}">Редактировать</a>
+        </div>
+    </article>
+    {% empty %}
+    <div class="card empty">
+        <h2>Пока нет публикаций</h2>
+        <p class="muted">Добавьте первую статью, чтобы она появилась здесь.</p>
+        <a class="button primary" href="{% url 'article_create' %}">Создать публикацию</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

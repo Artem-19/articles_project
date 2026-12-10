@@ -1,0 +1,24 @@
+{% extends 'articles/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'article_list' %}">← Все публикации</a>
+<section class="form-wrap">
+    <h1>{{ heading }}</h1>
+    <p class="muted">Заполните все поля и сохраните статью.</p>
+    <form method="post" class="card form-card">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+        <div class="actions">
+            <button type="submit" class="button primary">{{ button }}</button>
+            <a class="button secondary" href="{% url 'article_list' %}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

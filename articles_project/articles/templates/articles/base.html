@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Публикации{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'articles/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="container navigation">
+            <a class="brand" href="{% url 'article_list' %}">Публикации</span></a>
+            <div class="links">
+                <a href="{% url 'article_list' %}">Все статьи</a>
+                <a href="{% url 'api_collection' %}">JSON API</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container footer">Минисервис публикаций · Django + SQLite</footer>
+</body>
+</html>
